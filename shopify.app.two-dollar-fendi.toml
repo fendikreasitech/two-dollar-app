@@ -1,0 +1,24 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "96484455455cea7a02d087917274cb8e"
+name = "two-dollar-fendi"
+application_url = "https://shopify.pengges.my.id"
+embedded = true
+
+[webhooks]
+api_version = "2026-04"
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "read_products,write_products"
+optional_scopes = [ ]
+use_legacy_install_flow = false
+
+[auth]
+redirect_urls = [
+  "https://shopify.pengges.my.id/api/auth",
+  "https://shopify.pengges.my.id/api/auth/callback"
+]
+
+[build]
+automatically_update_urls_on_dev = true

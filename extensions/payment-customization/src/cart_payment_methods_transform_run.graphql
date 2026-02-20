@@ -1,0 +1,48 @@
+query CartPaymentMethodsTransformRunInput {
+  cart {
+    lines {
+      quantity
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          id
+          product {
+            id
+          }
+        }
+      }
+      cost {
+        totalAmount {
+          amount
+          currencyCode
+        }
+      }
+    }
+    buyerIdentity {
+      email
+      customer {
+        id
+      }
+    }
+    cost {
+      totalAmount {
+        amount
+        currencyCode
+      }
+    }
+  }
+  paymentMethods {
+    id
+    name
+  }
+  shop {
+    metafield(namespace: "dua_dollar", key: "rules") {
+      value
+    }
+  }
+  paymentCustomization {
+    metafield(namespace: "$app:payment-customization", key: "function-configuration") {
+      jsonValue
+    }
+  }
+}

@@ -1,0 +1,32 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "152a6d15a4e083f9525f934ea891ed88"
+name = "twodollar-checkout-rules"
+application_url = "https://example.com"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+include_config_on_deploy = true
+
+[webhooks]
+api_version = "2026-04"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/uninstalled" ]
+  uri = "/webhooks/app/uninstalled"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/scopes_update" ]
+  uri = "/webhooks/app/scopes_update"
+
+[access_scopes]
+# Scopes required for complete functionality:
+# - write_products: Product/variant access for rule targeting
+# - write_cart_transforms: Cart validation functions
+# - write_payment_customizations: Payment method customization
+# - write_shipping_customizations: Delivery option customization
+scopes = "write_products,write_cart_transforms,write_payment_customizations,write_shipping_customizations"
+
+[auth]
+redirect_urls = [ "https://example.com/api/auth" ]
